@@ -1,0 +1,24 @@
+{
+  "name": "uno-online-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Многопользовательская UNO для GitHub Pages (PeerJS) и Node.js (Socket.IO)",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "build": "npm run check",
+    "build:pages": "npm run check && node scripts/build-pages.mjs",
+    "test": "node --test test/*.test.js",
+    "check": "node --check server/index.js && node --check server/GameRoom.js && node --check server/BotController.js && node --check server/deck.js && node --check server/random.js && node --check public/js/app.js && node --check public/js/cards.js && node --check public/js/transport.js && node --check scripts/build-pages.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "peerjs": "^1.5.5",
+    "socket.io": "^4.8.1"
+  }
+}

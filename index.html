@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2422">
+  <meta name="description" content="UNO Online — многопользовательская игра для компании от 3 до 10 человек на GitHub Pages или Node.js.">
+  <title>UNO Online — играйте вместе</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-rules" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22V5.5ZM20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22V5.5Z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5Zm12 1a4 4 0 0 1 0 4m2-7a8 8 0 0 1 0 10"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5Zm12 1 5 5m0-5-5 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M14 4H5v16h9m3-4 4-4-4-4m4 4H9"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-6a3 3 0 0 1-1-2V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v9Z"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 3h8v5a4 4 0 0 1-8 0V3Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v4m-4 4h8m-6-4h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  </svg>
+
+  <div id="connectionBanner" class="connection-banner" hidden>Соединение прервано. Восстанавливаем…</div>
+
+  <section id="welcomeScreen" class="screen welcome-screen">
+    <header class="topbar welcome-topbar">
+      <a class="brand" href="./" aria-label="UNO Online — на главную"><span class="brand-mark">U</span><span>UNO <b>ONLINE</b></span></a>
+      <div class="top-actions">
+        <button class="icon-button" data-open-rules aria-label="Правила игры" title="Правила"><svg><use href="#i-rules"/></svg></button>
+        <button class="icon-button sound-toggle" aria-label="Выключить звук" title="Звук"><svg><use href="#i-sound"/></svg></button>
+      </div>
+    </header>
+    <main class="welcome-layout">
+      <div class="welcome-copy">
+        <div class="card-fan" aria-hidden="true">
+          <div class="show-card show-red"><span>7</span></div>
+          <div class="show-card show-yellow"><span>+2</span></div>
+          <div class="show-card show-green"><span>↻</span></div>
+          <div class="show-card show-blue"><span>U</span></div>
+        </div>
+        <p class="overline">КЛАССИЧЕСКАЯ ИГРА · ЖИВАЯ КОМПАНИЯ</p>
+        <h1>Одна колода.<br><span>Десять историй.</span></h1>
+        <p class="welcome-lead">Соберите друзей за одним столом. Без регистрации, скачиваний и домашних споров о правилах.</p>
+        <div class="welcome-facts" aria-label="Возможности игры">
+          <span><svg><use href="#i-users"/></svg>3–10 игроков</span>
+          <span><svg><use href="#i-check"/></svg>Официальные правила</span>
+          <span><svg><use href="#i-arrow"/></svg>Онлайн в реальном времени</span>
+        </div>
+      </div>
+      <div class="join-panel">
+        <div class="join-panel-heading"><span class="live-dot"></span>Общий стол открыт</div>
+        <h2>Займите место</h2>
+        <p>Введите имя — остальное мы запомним.</p>
+        <form id="joinForm" novalidate>
+          <label for="nameInput">Ваше имя</label>
+          <div class="name-field"><input id="nameInput" name="name" type="text" minlength="2" maxlength="18" autocomplete="nickname" placeholder="Например, Саша" required autofocus><span id="nameCounter">0/18</span></div>
+          <p id="joinError" class="form-error" role="alert" hidden></p>
+          <button id="joinButton" class="primary-button join-button" type="submit"><span>Войти в комнату</span><svg><use href="#i-arrow"/></svg></button>
+        </form>
+        <div id="savedStats" class="saved-stats" hidden></div>
+        <p class="join-note">Если раунд уже начался, вы понаблюдаете за игрой и автоматически войдёте в следующий.</p>
+        <p id="networkNote" class="join-note" hidden></p>
+      </div>
+    </main>
+    <footer class="welcome-footer"><span>UNO Online · некоммерческий фан-проект</span><button data-open-rules>Как играть</button></footer>
+  </section>
+
+  <section id="roomScreen" class="screen room-screen" hidden>
+    <header class="topbar room-topbar">
+      <a class="brand" href="./" aria-label="UNO Online"><span class="brand-mark">U</span><span>UNO <b>ONLINE</b></span></a>
+      <div id="roundBadge" class="round-badge">Лобби · общий стол</div>
+      <div class="top-actions">
+        <button id="copyInviteBtn" class="text-icon-button"><svg><use href="#i-copy"/></svg><span>Пригласить</span></button>
+        <button class="icon-button" data-open-rules aria-label="Правила игры"><svg><use href="#i-rules"/></svg></button>
+        <button class="icon-button sound-toggle" aria-label="Выключить звук"><svg><use href="#i-sound"/></svg></button>
+        <button id="leaveBtn" class="icon-button" aria-label="Покинуть стол"><svg><use href="#i-exit"/></svg></button>
+      </div>
+    </header>
+
+    <main id="lobbyView" class="lobby-view">
+      <div class="lobby-heading">
+        <div><p class="overline">ОЖИДАНИЕ ИГРОКОВ</p><h1>Соберите компанию</h1><p id="lobbyHint">Нужно минимум 3 игрока. Партия начнётся, когда все будут готовы.</p></div>
+        <div class="player-count"><strong id="lobbyCount">1</strong><span>/ 10<br>за столом</span></div>
+      </div>
+      <div id="lobbyPlayers" class="lobby-players"></div>
+      <div class="lobby-settings">
+        <label class="rule-switch" for="stackingToggle">
+          <span class="rule-copy"><strong>Складывать штрафы</strong><span>Дополнительное правило: +2 на +2 и +4 на +4. Сумма переходит следующему игроку.</span></span>
+          <input id="stackingToggle" type="checkbox" role="switch">
+          <span class="switch-track" aria-hidden="true"><span></span></span>
+        </label>
+        <p id="stackingStatus" class="setting-status">Стандартный режим: штрафы не складываются.</p>
+        <div class="bot-setting">
+          <span class="rule-copy"><strong>Боты за столом</strong><span>Добавьте автоматических соперников, чтобы начать без ожидания или разнообразить компанию.</span></span>
+          <button id="addBotBtn" class="secondary-button" type="button"><svg><use href="#i-users"/></svg><span>Добавить бота</span></button>
+        </div>
+        <p id="botStatus" class="setting-status">Добавьте двух ботов — и можно играть одному.</p>
+      </div>
+      <div class="lobby-bottom">
+        <div class="lobby-tip"><span class="tip-symbol">i</span><p id="lobbyTipText">Ссылка приглашения откроет этот же общий стол. Имя и статистика сохранятся в вашем браузере.</p></div>
+        <button id="readyButton" class="primary-button ready-button"><svg><use href="#i-check"/></svg><span>Я готов</span></button>
+      </div>
+    </main>
+
+    <main id="gameView" class="game-view" hidden>
+      <div class="game-layout">
+        <section class="table-section" aria-label="Игровой стол">
+          <div id="waitingBanner" class="waiting-banner" hidden><span class="live-dot"></span><div><strong>Вы в очереди</strong><span>Смотрите за раундом — в следующем вы уже за столом.</span></div></div>
+          <div id="table" class="game-table">
+            <div id="opponents" class="opponents"></div>
+            <div id="directionBadge" class="direction-badge" title="Направление хода">↻</div>
+            <div class="center-piles">
+              <button id="drawPileBtn" class="pile draw-pile" aria-label="Взять карту из колоды">
+                <span class="card-back back-shadow"></span><span class="card-back"><b>UNO</b></span>
+                <span class="pile-caption">Взять · <b id="drawCount">0</b></span>
+              </button>
+              <div class="pile discard-pile"><div id="discardCard"></div><span class="pile-caption">Сброс · <b id="discardCount">0</b></span></div>
+            </div>
+            <div id="colorIndicator" class="color-indicator" hidden></div>
+            <div id="turnBanner" class="turn-banner">Ожидаем начало</div>
+            <button id="respondChallengeBtn" class="secondary-button respond-challenge" hidden>Ответить на +4</button>
+          </div>
+          <div class="hand-dock">
+            <div class="own-status"><div><strong id="ownName">Вы</strong><span id="ownCardCount">0 карт</span></div><div id="ownTurnHint">Ожидайте свой ход</div></div>
+            <div id="playerHand" class="player-hand" aria-label="Ваши карты"></div>
+            <div class="action-bar">
+              <button id="unoButton" class="uno-button" disabled>УНО!</button>
+              <button id="drawButton" class="secondary-button" disabled>Взять карту</button>
+              <button id="passButton" class="secondary-button" disabled>Завершить ход</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div id="scoreboard" class="scoreboard"></div>
+          <div class="side-tabs" role="tablist">
+            <button id="logTab" class="side-tab active" role="tab" aria-selected="true"><svg><use href="#i-log"/></svg>Ход игры</button>
+            <button id="chatTab" class="side-tab" role="tab" aria-selected="false"><svg><use href="#i-chat"/></svg>Чат<span id="chatUnread" class="unread" hidden>0</span></button>
+          </div>
+          <div id="logPanel" class="side-content" role="tabpanel"><div id="gameLog" class="game-log"></div></div>
+          <div id="chatPanel" class="side-content chat-panel" role="tabpanel" hidden>
+            <div id="chatMessages" class="chat-messages"></div>
+            <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="160" placeholder="Сообщение…" aria-label="Сообщение в чат"><button type="submit" aria-label="Отправить"><svg><use href="#i-arrow"/></svg></button></form>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </section>
+
+  <dialog id="rulesDialog" class="modal rules-modal">
+    <div class="modal-header"><div><p class="overline">КЛАССИКА · 108 КАРТ</p><h2>Правила UNO</h2></div><button class="icon-button" data-close-dialog aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+    <div class="rules-body">
+      <section><h3>Цель и ход</h3><p>Каждый получает 7 карт. В свой ход положите одну карту, совпадающую с верхней по цвету, числу или символу. Чёрную Wild можно сыграть в любой момент и выбрать новый цвет.</p></section>
+      <section><h3>Если ходить нечем</h3><p>Возьмите ровно одну карту — даже если до этого могли ходить. После взятия разрешено сыграть только взятую карту, если она подходит. Иначе ход переходит дальше.</p></section>
+      <section><h3>Действия карт</h3><ul><li><b>Пропуск</b> — следующий игрок теряет ход.</li><li><b>Реверс</b> — меняет направление.</li><li><b>+2</b> — следующий берёт две карты и теряет ход.</li><li><b>Wild +4</b> — выбор цвета; следующий берёт четыре и теряет ход.</li></ul></section>
+      <section><h3>Дополнительно: складывание</h3><p>Если правило включено в лобби, на +2 можно ответить любой +2, а на +4 — любой +4, независимо от цвета. Штраф суммируется и переходит дальше. +2 и +4 не смешиваются. Игрок может закрыть окно ответа на +4 и положить свою +4.</p></section>
+      <section><h3>Оспаривание Wild +4</h3><p>+4 разрешена, только если у вас нет карты текущего цвета. Оспаривается последняя +4 в цепочке: при нечестной карте её автор берёт 4, при честной — оспаривший берёт суммарный штраф ещё +2. После ответа своей +4 оспорить предыдущие карты уже нельзя.</p></section>
+      <section><h3>УНО и победа</h3><p>Крикните «УНО!», играя предпоследнюю карту. Если забыли, соперник может поймать вас до начала следующего хода — штраф 2 карты. Можно закончить раунд действием; последние +2 и +4 всё равно срабатывают.</p></section>
+      <section><h3>Очки</h3><p>Победитель раунда получает сумму карт соперников: числа — по номиналу, действия — 20, чёрные — 50. Раунды продолжаются до 500 очков. Складывание штрафов — необязательное домашнее правило; по умолчанию оно выключено. Несколько обычных карт за один ход играть нельзя.</p></section>
+    </div>
+  </dialog>
+
+  <dialog id="colorDialog" class="modal color-modal">
+    <div class="modal-header"><div><p class="overline">ЧЁРНАЯ КАРТА</p><h2>Выберите цвет</h2></div><button class="icon-button" data-close-dialog aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+    <p id="colorDialogHint">Какой цвет будет следующим?</p>
+    <div class="color-choices"><button data-color="red" class="color-red">Красный</button><button data-color="yellow" class="color-yellow">Жёлтый</button><button data-color="green" class="color-green">Зелёный</button><button data-color="blue" class="color-blue">Синий</button></div>
+  </dialog>
+
+  <dialog id="challengeDialog" class="modal challenge-modal">
+    <div class="modal-header"><div><p class="overline">WILD +4</p><h2>Принять или оспорить?</h2></div><button class="icon-button" data-close-dialog aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+    <p id="challengeText"></p><div class="challenge-risk"><span>Принять: <b id="acceptPenalty">+4</b></span><span>Ошибиться: <b id="failedPenalty">+6</b></span></div>
+    <div class="modal-actions"><button id="acceptDrawFour" class="secondary-button">Принять +4</button><button id="challengeDrawFour" class="primary-button">Оспорить</button></div>
+  </dialog>
+
+  <dialog id="challengeResultDialog" class="modal result-modal">
+    <div class="modal-header"><div><p class="overline">РЕЗУЛЬТАТ ОСПАРИВАНИЯ</p><h2 id="challengeResultTitle"></h2></div><button class="icon-button" data-close-dialog aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+    <p id="challengeResultText"></p><div id="revealedHand" class="revealed-hand"></div><button class="primary-button full-button" data-close-dialog>Понятно</button>
+  </dialog>
+
+  <dialog id="roundDialog" class="modal round-modal">
+    <div class="modal-header"><div><p id="roundOverline" class="overline">РАУНД ЗАВЕРШЁН</p><h2 id="roundResultTitle"></h2></div><button class="icon-button" data-close-dialog aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+    <div id="roundResultIcon" class="result-trophy"><svg><use href="#i-trophy"/></svg></div><p id="roundResultText"></p><div id="roundScores" class="round-scores"></div>
+    <button id="nextRoundButton" class="primary-button full-button">Готов к следующему раунду</button><p id="nextRoundHint" class="modal-hint"></p>
+  </dialog>
+
+  <dialog id="leaveDialog" class="modal leave-modal">
+    <div class="modal-header"><h2>Покинуть стол?</h2><button class="icon-button" data-close-dialog aria-label="Закрыть"><svg><use href="#i-close"/></svg></button></div>
+    <p id="leaveText">Вы сможете вернуться по сохранённой сессии.</p><div class="modal-actions"><button class="secondary-button" data-close-dialog>Остаться</button><button id="confirmLeaveBtn" class="danger-button">Покинуть</button></div>
+  </dialog>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="./vendor/peerjs.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
